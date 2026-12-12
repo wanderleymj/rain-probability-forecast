@@ -33,7 +33,7 @@ ml-pipeline/.pytest_cache/
 ml-pipeline/.ipynb_checkpoints/
 ml-pipeline/build/
 ml-pipeline/dist/
-ml-pipeline/*.egg-info/
+*.egg-info/
 *.pkl
 *.joblib
 
