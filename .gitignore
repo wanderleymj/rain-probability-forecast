@@ -23,9 +23,9 @@ backend/.mvn/wrapper/maven-wrapper.jar
 hs_err_pid*
 
 # Python / ML pipeline
-ml-pipeline/__pycache__/
-ml-pipeline/*.py[cod]
-ml-pipeline/*$py.class
+__pycache__/
+*.py[cod]
+*$py.class
 ml-pipeline/.venv/
 ml-pipeline/venv/
 ml-pipeline/env/
