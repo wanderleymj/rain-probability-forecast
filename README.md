@@ -48,7 +48,7 @@ flowchart LR
 
 1. **Clone the repository and configure environment variables:**
    ```bash
-   git clone [https://github.com/wanderleymj/rain-probability-forecast.git](https://github.com/wanderleymj/rain-probability-forecast.git)
+   git clone https://github.com/wanderleymj/rain-probability-forecast.git
    cd rain-probability-forecast
    cp .env.example .env
    ```
