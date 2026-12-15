@@ -27,7 +27,7 @@ flowchart LR
 | :--- | :--- | :--- | :--- |
 | [`ml-pipeline/`](./ml-pipeline/README.md) | Python, FastAPI, Scikit-learn | `8000` | Historical data ingestion (Open-Meteo), model training, and short-term rain inference API. |
 | [`backend/`](./backend/README.md) | Java 21, Spring Boot 4.2.0 | `8081` | Orchestrator REST API handling external weather data, caching, validation, and ML queries. |
-| [`frontend/`](./frontend/) | React, Vite, TypeScript, Tailwind | `5173` | Single-page web client displaying short-term precipitation probability and weather context. |
+| [`frontend/`](./frontend/README.md) | React, Vite, TypeScript, Tailwind | `5173` | Single-page web client displaying short-term precipitation probability and weather context. |
 | [`docs/`](./docs/) | Markdown | — | Architecture decisions, Open-Meteo data dictionary, and API contracts. |
 | [`.github/`](./.github/) | YAML / Markdown | — | Issue and Pull Request templates for collaborative workflow. |
 
@@ -38,7 +38,7 @@ flowchart LR
 - [x] Monorepo initialization and collaboration templates
 - [x] `ml-pipeline/` skeleton and FastAPI health check
 - [x] `backend/` Spring Boot 4.2.0 skeleton and `/api/v1/health` endpoint
-- [ ] `frontend/` React + Vite + TypeScript + Tailwind skeleton
+- [x] `frontend/` React + Vite + TypeScript + Tailwind skeleton
 - [ ] Open-Meteo historical data ingestion, feature engineering, and model training
 - [ ] End-to-end weather forecast and ML inference integration
 
@@ -56,4 +56,4 @@ flowchart LR
 2. **Start each microservice independently:**
    * **ML Pipeline:** Follow the setup instructions in [`ml-pipeline/README.md`](./ml-pipeline/README.md) (runs on `http://127.0.0.1:8000`).
    * **Backend API:** Follow the setup instructions in [`backend/README.md`](./backend/README.md) (runs on `http://localhost:8081`).
-   * **Frontend:** Setup guide coming soon in Issue #3.
+   * **Frontend:** Follow the setup instructions in [`frontend/README.md`](./frontend/README.md) (runs on `http://localhost:5173`).
