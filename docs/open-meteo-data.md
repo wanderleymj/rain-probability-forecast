@@ -14,7 +14,7 @@ Single source of truth for endpoints, coordinates, units, variables, and storage
 | Role | Endpoint | Model | Purpose |
 | :--- | :--- | :--- | :--- |
 | **Features (`X`)** | `https://historical-forecast-api.open-meteo.com/v1/forecast` | `ecmwf_ifs` | Archived hourly forecasts aligned with live serving API to avoid training-serving skew. |
-| **Ground Truth (`y`)** | Historical Weather / Archive API *(confirm exact URL & snapped elevation)* | `ERA5` / `ERA5-Land` *(confirm param)* | Reanalysis observed precipitation used to build the 1–3h rain target labels. |
+| **Ground Truth (`y`)** | `https://archive-api.open-meteo.com/v1/archive` | Reanalysis (default) | Reanalysis observed precipitation used to build the 1–3h rain target labels. |
 | **Live Serving** | Weather Forecast API *(Spring Boot, Milestone 3)* | `ecmwf_ifs` | Must match the feature schema, model, and units used during training. |
 
 ## 3. Explicit Units & Variable Set
@@ -27,11 +27,11 @@ Lock these unit parameters in every request (both Python and Spring Boot) and ve
 | :--- | :--- | :--- | :--- |
 | **Thermal** | `temperature_2m` | `°C` | Feature (`X`) — drives convective heating |
 | **Moisture** | `relative_humidity_2m`, `dew_point_2m` | `%`, `°C` | Feature (`X`) — atmospheric saturation |
-| **Pressure** | `surface_pressure`, `pressure_msl` | `hPa` | Feature (`X`) — drops before storms |
+| **Pressure** | `surface_pressure` | `hPa` | Feature (`X`) — drops before storms |
 | **Clouds** | `cloud_cover`, `cloud_cover_low`, `cloud_cover_mid`, `cloud_cover_high` | `%` | Feature (`X`) — separates convective vs high clouds |
 | **Wind** | `wind_speed_10m`, `wind_direction_10m`, `wind_gusts_10m` | `km/h`, `°` | Feature (`X`) — SSW vs NE flows & gusts |
-| **Precipitation** | `precipitation`, `rain`, `showers` | `mm` | Feature (`X`) — baseline forecast signal |
-| **Instability** | `cape` *(check null rate in raw download)* | `J/kg` | Feature (`X`) — convective energy |
+| **Precipitation** | `precipitation`, `showers` | `mm` | Feature (`X`) — baseline forecast signal |
+| **Instability** | `cape` | `J/kg` | Feature (`X`) — convective energy |
 | **Target Label** | `precipitation` *(from Historical Weather)* | `mm` | Ground truth (`y`) — aligned in Issue #5 |
 
 ## 4. Storage Format & Immutability
