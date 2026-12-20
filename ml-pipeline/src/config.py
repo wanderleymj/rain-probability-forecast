@@ -58,7 +58,7 @@ PROCESSED_DATASET_FILE: Path = PROCESSED_DATA_DIR / "valledupar_hourly.parquet"
 DROP_FEATURE_COLUMNS: list[str] = ["showers", "cape"]
 
 
-RAIN_THRESHOLD_MM: float = 0.1
+RAIN_THRESHOLD_MM: float = 0.2
 TARGET_HORIZONS_HOURS: list[int] = [1, 2, 3]
 
 WEATHER_HOURLY_VARS: list[str] = [

@@ -30,8 +30,8 @@ Lock these unit parameters in every request (both Python and Spring Boot) and ve
 | **Pressure** | `surface_pressure` | `hPa` | Feature (`X`) — drops before storms |
 | **Clouds** | `cloud_cover`, `cloud_cover_low`, `cloud_cover_mid`, `cloud_cover_high` | `%` | Feature (`X`) — separates convective vs high clouds |
 | **Wind** | `wind_speed_10m`, `wind_direction_10m`, `wind_gusts_10m` | `km/h`, `°` | Feature (`X`) — SSW vs NE flows & gusts |
-| **Precipitation** | `precipitation`, `showers` | `mm` | Feature (`X`) — baseline forecast signal |
-| **Instability** | `cape` | `J/kg` | Feature (`X`) — convective energy |
+| **Precipitation** | `precipitation`, `showers` *(dropped in Issue #5 ETL)* | `mm` | Feature (`X`) — baseline forecast signal |
+| **Instability** | `cape` *(dropped in Issue #5 ETL)* | `J/kg` | Feature (`X`) — convective energy |
 | **Target Label** | `precipitation` *(from Historical Weather)* | `mm` | Ground truth (`y`) — aligned in Issue #5 |
 
 ## 4. Storage Format & Immutability
@@ -46,3 +46,21 @@ Every download must pass automated checks before closing Issue #4:
 - Total hourly rows match expected count (`43,080` for `2022-01-01` to `2026-11-30`).
 - Report null count and percentage per variable (flag variables with missing coverage, e.g., `cape` or `showers`).
 - Compare snapped coordinates and `elevation` between `historical_forecast_raw.json` and `historical_weather_raw.json`.
+
+## 6. Rain Threshold & Processed Dataset Decision (Issue #5)
+
+After merging Open-Meteo `historical_forecast` features (`X`) with `historical_weather` reanalysis precipitation (`y`), we evaluated three candidate rain thresholds across 43,077 valid hourly windows:
+
+| Threshold | `target_rain_next_3h` (Cumulative) | Point-in-Time (`+1h` / `+2h` / `+3h`) |
+| :--- | :--- | :--- |
+| `>= 0.1 mm` | 21.93% | 13.27% |
+| `>= 0.2 mm` | **17.04%** | **8.38%** |
+| `>= 0.5 mm` | 11.24% | 4.85% |
+
+**Decision:** We selected **`0.2 mm`** (`RAIN_THRESHOLD_MM = 0.2`) as the baseline rain threshold because it filters out negligible reanalysis drizzle (`0.1 mm`) while preserving a practical positive-class balance (`17.04%`) for `target_rain_next_3h` without introducing the severe imbalance seen at `0.5 mm`.
+
+### Processed Dataset Summary (`valledupar_hourly.parquet`)
+- **Rows:** 43,074 (6 edge rows dropped: first 3 from lookback lags/rolling windows, last 3 from future `shift(-3)` targets)
+- **Columns:** 33 (includes leak-free features and multi-horizon targets; `observed_precipitation`, `showers`, and `cape` removed)
+- **Date range:** `2022-01-01 03:00:00` → `2026-11-30 20:00:00` (`America/Bogota`)
+- **Nulls / Duplicates:** 0 / 0
