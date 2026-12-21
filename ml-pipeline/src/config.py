@@ -61,6 +61,18 @@ DROP_FEATURE_COLUMNS: list[str] = ["showers", "cape"]
 RAIN_THRESHOLD_MM: float = 0.2
 TARGET_HORIZONS_HOURS: list[int] = [1, 2, 3]
 
+
+
+MODELS_DIR: Path = BASE_DIR / "models"
+MODEL_ARTIFACT_FILE: Path = MODELS_DIR / "rain_model_v1.joblib"
+MODEL_METADATA_FILE: Path = MODELS_DIR / "rain_model_v1_metadata.json"
+
+TARGET_COLUMN: str = "target_rain_next_3h"
+
+
+TRAIN_END_DATE: str = "2024-12-31 23:59:59"
+VAL_END_DATE: str = "2025-12-31 23:59:59"
+
 WEATHER_HOURLY_VARS: list[str] = [
     "precipitation",
 ]

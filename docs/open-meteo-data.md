@@ -64,3 +64,11 @@ After merging Open-Meteo `historical_forecast` features (`X`) with `historical_w
 - **Columns:** 33 (includes leak-free features and multi-horizon targets; `observed_precipitation`, `showers`, and `cape` removed)
 - **Date range:** `2022-01-01 03:00:00` → `2026-11-30 20:00:00` (`America/Bogota`)
 - **Nulls / Duplicates:** 0 / 0
+
+## 7. Chronological Train / Validation / Test Split (Issue #6)
+
+Because weather patterns in Valledupar are strongly seasonal (dry vs. wet seasons), the processed dataset (`2022-01-01` to `2026-11-30`) is split strictly in chronological order with no shuffling so validation and test metrics reflect unseen future periods:
+
+- **Train:** `2022-01-01` → `2024-12-31` (3 full seasonal cycles, ~61%)
+- **Validation:** `2025-01-01` → `2025-12-31` (1 full seasonal cycle, ~20%) — model selection & probability calibration
+- **Test:** `2026-01-01` → `2026-11-30` (~11 unseen future months, ~19%) — final unbiased evaluation
