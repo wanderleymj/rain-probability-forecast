@@ -36,6 +36,8 @@ ml-pipeline/dist/
 *.egg-info/
 *.pkl
 *.joblib
+ml-pipeline/data/raw/*
+ml-pipeline/data/processed/*
 
 # Frontend (Node / React / Angular)
 frontend/node_modules/
